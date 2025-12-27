@@ -71,7 +71,7 @@ node scripts/upload-to-r2.mjs \
 |------|------|------|
 | `--dist` | ✅ | expo export 输出目录 |
 | `--bucket` | ✅ | R2 bucket 名称 |
-| `--app-json` | | app.json 路径，默认 `../client/app.json` |
+| `--app-json` | | app.json 路径，默认 `../expo-updates-client/app.json` |
 | `--runtime` | | 运行时版本，默认从 app.json 读取 |
 | `--ts` | | 时间戳目录名，默认当前时间 |
 | `--notes-file` | | CHANGELOG.json 路径 |
@@ -179,7 +179,7 @@ wrangler secret put PRIVATE_KEY
 wrangler dev
 
 # 上传到本地 Miniflare
-node scripts/upload-to-r2.mjs --dist ../client/dist --bucket your-bucket --local
+node scripts/upload-to-r2.mjs --dist ../expo-updates-client/dist --bucket your-bucket --local
 ```
 
 ## R2 目录结构
@@ -210,4 +210,10 @@ wrangler r2 object put your-bucket/updates/1.0.0/1234567890/rollback --file /dev
 ## License
 
 MIT
-# expo-updates-worker
+
+## 相关链接
+
+- [Expo Updates Protocol 规范](https://docs.expo.dev/technical-specs/expo-updates-0)
+- [Cloudflare Workers 文档](https://developers.cloudflare.com/workers/)
+- [Cloudflare R2 文档](https://developers.cloudflare.com/r2/)
+- [expo-updates 客户端库](https://docs.expo.dev/versions/latest/sdk/updates/)

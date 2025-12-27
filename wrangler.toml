@@ -1,0 +1,31 @@
+# Worker 名称
+name = "expo-updates-worker"
+main = "src/index.ts"
+
+# Cloudflare 账户 ID (在 dashboard 右侧可以找到)
+# account_id = "your-account-id"
+
+# 兼容日期
+compatibility_date = "2025-09-22"
+
+# R2 存储桶配置
+[[r2_buckets]]
+binding = "UPDATES_BUCKET"
+# 替换为你的 bucket 名称
+bucket_name = "your-bucket-name"
+# 本地开发用的 bucket (可以和 bucket_name 相同)
+preview_bucket_name = "your-bucket-name"
+
+# ============================================================================
+# 代码签名 (可选)
+# ============================================================================
+# 设置私钥:
+#   wrangler secret put PRIVATE_KEY
+#   然后粘贴 private-key.pem 的完整内容
+#
+# 客户端 app.json 需要配置对应的证书:
+#   "updates": {
+#     "codeSigningCertificate": "./code-signing/certificate.pem",
+#     "codeSigningMetadata": { "keyid": "main", "alg": "rsa-v1_5-sha256" }
+#   }
+
